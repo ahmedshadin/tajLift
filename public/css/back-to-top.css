@@ -1,0 +1,146 @@
+/* ================================================================
+   TAJ TECHNOLOGY — BACK TO TOP + FLOATING BUTTONS CSS
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   BACK TO TOP BUTTON
+   ---------------------------------------------------------------- */
+#backToTop {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 900;
+  width: 48px;
+  height: 48px;
+  background: #C9940A;
+  color: #0D1F1A;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(201,148,10,.42);
+
+  /* hidden by default */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px) scale(.9);
+
+  transition:
+    opacity .4s ease,
+    visibility .4s ease,
+    transform .4s cubic-bezier(.22,1,.36,1),
+    background .3s ease,
+    box-shadow .3s ease;
+}
+
+/* shown when JS adds .visible */
+#backToTop.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+#backToTop:hover {
+  background: #F0C040;
+  box-shadow: 0 10px 36px rgba(201,148,10,.58);
+  transform: translateY(-4px) scale(1);
+}
+#backToTop:active {
+  transform: translateY(0) scale(.95);
+}
+
+/* Arrow icon */
+#backToTop svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: transform .3s ease;
+}
+#backToTop:hover svg {
+  transform: translateY(-2px);
+}
+
+/* ----------------------------------------------------------------
+   FLOATING ACTION BUTTONS (WhatsApp + Quote)
+   ---------------------------------------------------------------- */
+#floatCta {
+  position: fixed;
+  bottom: 92px;
+  right: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+  z-index: 899;
+}
+
+.float-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 100px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: .03em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .3s ease, box-shadow .3s ease, opacity .4s ease;
+  box-shadow: 0 4px 18px rgba(0,0,0,.2);
+
+  /* hidden initially, shown after scroll */
+  opacity: 0;
+  pointer-events: none;
+}
+#floatCta.visible .float-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+.float-btn:hover { transform: translateY(-3px); }
+
+.float-quote {
+  background: #C9940A;
+  color: #0D1F1A;
+  box-shadow: 0 6px 22px rgba(201,148,10,.38);
+}
+.float-quote:hover { box-shadow: 0 10px 32px rgba(201,148,10,.52); }
+
+.float-wa {
+  background: #25D366;
+  color: #fff;
+  box-shadow: 0 6px 22px rgba(37,211,102,.3);
+}
+.float-wa:hover { box-shadow: 0 10px 32px rgba(37,211,102,.46); }
+
+/* Float-btn icon span */
+.float-btn .fb-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* ----------------------------------------------------------------
+   RESPONSIVE
+   ---------------------------------------------------------------- */
+@media (max-width: 768px) {
+  #backToTop {
+    bottom: 20px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+  }
+  #floatCta {
+    bottom: 76px;
+    right: 20px;
+  }
+  .float-btn {
+    padding: 9px 14px;
+    font-size: .75rem;
+  }
+}

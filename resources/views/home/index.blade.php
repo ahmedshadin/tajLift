@@ -1,0 +1,11 @@
+@extends('home.layout.app');
+@section('content')
+    @include('home.components.hero')
+    @include('home.components.about')
+    @include('home.components.services')
+    @include('home.components.products')
+    @include('home.components.why-us')
+    @include('home.components.process')
+    @include('home.components.testimonials')
+    @include('home.components.contact')
+@endsection

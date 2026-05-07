@@ -1,0 +1,183 @@
+/* ================================================================
+   TAJ TECHNOLOGY — ANIMATIONS CSS
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   SCROLL-TRIGGERED CLASSES (JS adds .visible)
+   ---------------------------------------------------------------- */
+.fade-up {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .72s ease, transform .72s ease;
+}
+.fade-up.visible { opacity:1; transform:translateY(0); }
+
+.fade-left {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition: opacity .72s ease, transform .72s ease;
+}
+.fade-left.visible { opacity:1; transform:translateX(0); }
+
+.fade-right {
+  opacity: 0;
+  transform: translateX(36px);
+  transition: opacity .72s ease, transform .72s ease;
+}
+.fade-right.visible { opacity:1; transform:translateX(0); }
+
+.fade-in {
+  opacity: 0;
+  transition: opacity .72s ease;
+}
+.fade-in.visible { opacity:1; }
+
+.scale-in {
+  opacity: 0;
+  transform: scale(.93);
+  transition: opacity .65s ease, transform .65s ease;
+}
+.scale-in.visible { opacity:1; transform:scale(1); }
+
+/* Stagger helpers */
+.d1 { transition-delay:.1s; }
+.d2 { transition-delay:.18s; }
+.d3 { transition-delay:.26s; }
+.d4 { transition-delay:.34s; }
+.d5 { transition-delay:.42s; }
+.d6 { transition-delay:.50s; }
+
+/* ----------------------------------------------------------------
+   KEYFRAMES
+   ---------------------------------------------------------------- */
+@keyframes heroIn {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes pulseDot {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:.35; transform:scale(.75); }
+}
+@keyframes scrollLine {
+  0%   { opacity:0; transform:scaleY(0); transform-origin:top; }
+  45%  { opacity:1; }
+  100% { opacity:0; transform:scaleY(1.4); }
+}
+@keyframes floatGeo {
+  0%,100% { transform:translateY(-50%) rotate(45deg); }
+  50%      { transform:translateY(calc(-50% - 14px)) rotate(45deg); }
+}
+@keyframes kenBurns {
+  0%   { transform:scale(1)    translateX(0); }
+  100% { transform:scale(1.08) translateX(-10px); }
+}
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes countUp {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ----------------------------------------------------------------
+   HERO ENTRY
+   ---------------------------------------------------------------- */
+.ha-1 { animation:heroIn .8s ease .15s both; }
+.ha-2 { animation:heroIn .8s ease .3s  both; }
+.ha-3 { animation:heroIn .8s ease .45s both; }
+.ha-4 { animation:heroIn .8s ease .60s both; }
+.ha-5 { animation:heroIn .8s ease .75s both; }
+
+.live-dot { animation:pulseDot 2s ease-in-out infinite; }
+
+/* ----------------------------------------------------------------
+   HERO SCROLL INDICATOR
+   ---------------------------------------------------------------- */
+.scroll-indicator {
+  position: absolute;
+  bottom: 32px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,.28);
+  font-size: .62rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+  pointer-events: none;
+}
+.scroll-line {
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, transparent, rgba(201,148,10,.45));
+  animation: scrollLine 2.2s ease-in-out infinite;
+}
+
+/* ----------------------------------------------------------------
+   GEOMETRIC DECORATION (hero)
+   ---------------------------------------------------------------- */
+.hero-geo {
+  position: absolute;
+  right: -80px; top: 50%;
+  width: 540px; height: 540px;
+  border: 1px solid rgba(201,148,10,.1);
+  border-radius: 24px;
+  pointer-events: none;
+  animation: floatGeo 7s ease-in-out infinite;
+}
+.hero-geo::before {
+  content:'';
+  position:absolute; inset:46px;
+  border:1px solid rgba(201,148,10,.07);
+  border-radius:16px;
+}
+.hero-geo::after {
+  content:'';
+  position:absolute; inset:92px;
+  border:1px solid rgba(201,148,10,.05);
+  border-radius:8px;
+}
+
+/* ----------------------------------------------------------------
+   KEN BURNS (slider images)
+   ---------------------------------------------------------------- */
+.slide.active .slide-img {
+  animation: kenBurns 6s ease-out forwards;
+}
+
+/* ----------------------------------------------------------------
+   SLIDE CONTENT ENTRY
+   ---------------------------------------------------------------- */
+.slide.active .slide-tag   { animation: slideUp .6s ease .1s both; }
+.slide.active .slide-title { animation: slideUp .7s ease .22s both; }
+.slide.active .slide-desc  { animation: slideUp .7s ease .36s both; }
+.slide.active .slide-cta   { animation: slideUp .6s ease .48s both; }
+
+/* ----------------------------------------------------------------
+   STAT NUMBER ANIMATION
+   ---------------------------------------------------------------- */
+.stat-num.counting { animation: countUp .6s ease both; }
+
+/* ----------------------------------------------------------------
+   HOVER MICRO-INTERACTIONS
+   ---------------------------------------------------------------- */
+.hover-lift { transition: transform .3s ease, box-shadow .3s ease; }
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.12);
+}
+
+/* ----------------------------------------------------------------
+   NAV LINK UNDERLINE (already in navbar.css – referenced here
+   for completeness)
+   ---------------------------------------------------------------- */
+
+/* ----------------------------------------------------------------
+   RESPONSIVE
+   ---------------------------------------------------------------- */
+@media (max-width:768px) {
+  .hero-geo          { display:none; }
+  .scroll-indicator  { display:none; }
+}

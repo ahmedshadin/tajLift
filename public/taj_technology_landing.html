@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taj Technology Ltd — Elevating Lives, One Floor at a Time</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --gold:#C9940A;
+    --gold-light:#F0C040;
+    --gold-dark:#8A6200;
+    --teal:#0A5C4A;
+    --teal-mid:#0E7A62;
+    --teal-light:#E1F5EE;
+    --dark:#0D1F1A;
+    --white:#FFFFFF;
+    --off-white:#F8F6F0;
+    --text-muted:#6B7F79;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--dark);overflow-x:hidden}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;background:rgba(13,31,26,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,148,10,0.2)}
+  .nav-logo{display:flex;align-items:center;gap:12px}
+  .nav-logo img{width:42px;height:42px;object-fit:contain}
+  .nav-brand{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold-light);letter-spacing:0.5px;line-height:1.2}
+  .nav-brand span{display:block;font-family:'DM Sans',sans-serif;font-size:0.65rem;color:rgba(240,192,64,0.6);font-weight:400;letter-spacing:2px;text-transform:uppercase}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.3px;transition:color 0.3s}
+  .nav-links a:hover{color:var(--gold-light)}
+  .nav-cta{background:var(--gold);color:var(--dark);padding:9px 22px;border-radius:4px;text-decoration:none;font-weight:600;font-size:0.85rem;transition:all 0.3s}
+  .nav-cta:hover{background:var(--gold-light);transform:translateY(-1px)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+  .hamburger span{width:24px;height:2px;background:var(--gold-light);border-radius:2px;transition:all 0.3s}
+  .mobile-menu{display:none;position:fixed;top:76px;left:0;right:0;background:rgba(13,31,26,0.98);padding:24px 5%;z-index:999;border-bottom:1px solid rgba(201,148,10,0.2)}
+  .mobile-menu a{display:block;color:rgba(255,255,255,0.85);text-decoration:none;padding:12px 0;font-size:1rem;border-bottom:1px solid rgba(255,255,255,0.07)}
+  .mobile-menu a:last-child{border:none}
+  .mobile-menu.open{display:block}
+
+  /* HERO */
+  .hero{min-height:100vh;background:linear-gradient(135deg,var(--dark) 0%,#0A2E22 50%,#062018 100%);position:relative;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .hero-bg-pattern{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);background-size:30px 30px}
+  .hero-geometric{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:600px;height:600px;border:1px solid rgba(201,148,10,0.15);transform:translateY(-50%) rotate(45deg);border-radius:24px}
+  .hero-geometric::before{content:'';position:absolute;inset:40px;border:1px solid rgba(201,148,10,0.1);border-radius:16px}
+  .hero-geometric::after{content:'';position:absolute;inset:80px;border:1px solid rgba(201,148,10,0.07);border-radius:8px}
+  .hero-content{position:relative;z-index:2;padding:0 5%;max-width:900px;margin-top:80px}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,148,10,0.12);border:1px solid rgba(201,148,10,0.3);color:var(--gold-light);padding:6px 16px;border-radius:100px;font-size:0.75rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px}
+  .hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:900;color:var(--white);line-height:1.08;margin-bottom:8px}
+  .hero h1 .gold{color:var(--gold-light)}
+  .hero h1 .outline{-webkit-text-stroke:1px rgba(240,192,64,0.5);color:transparent}
+  .hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,0.6);margin:24px 0 40px;font-weight:300;max-width:560px;line-height:1.7}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+  .btn-primary{background:var(--gold);color:var(--dark);padding:14px 32px;border-radius:4px;text-decoration:none;font-weight:700;font-size:0.9rem;letter-spacing:0.3px;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px}
+  .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,148,10,0.3)}
+  .btn-outline{border:1.5px solid rgba(240,192,64,0.4);color:var(--gold-light);padding:14px 32px;border-radius:4px;text-decoration:none;font-weight:500;font-size:0.9rem;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px}
+  .btn-outline:hover{border-color:var(--gold-light);background:rgba(240,192,64,0.05)}
+  .hero-stats{display:flex;gap:48px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,0.08)}
+  .stat-item{}
+  .stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--gold-light);line-height:1}
+  .stat-label{font-size:0.8rem;color:rgba(255,255,255,0.5);margin-top:6px;text-transform:uppercase;letter-spacing:1px}
+  .hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,0.35);font-size:0.7rem;letter-spacing:2px;text-transform:uppercase}
+  .scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,transparent,rgba(201,148,10,0.4));animation:scrollAnim 2s ease-in-out infinite}
+  @keyframes scrollAnim{0%{opacity:0;transform:scaleY(0)}50%{opacity:1}100%{opacity:0;transform:scaleY(1.5)}}
+
+  /* SLIDER / BANNER */
+  .banner-section{background:var(--dark);padding:0;overflow:hidden;position:relative}
+  .slider{position:relative;height:420px;overflow:hidden}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 0.8s ease;display:flex;align-items:center;justify-content:center}
+  .slide.active{opacity:1}
+  .slide-bg{position:absolute;inset:0;background-size:cover;background-position:center}
+  .slide-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,31,26,0.92) 0%,rgba(13,31,26,0.5) 60%,transparent 100%)}
+  .slide-content{position:relative;z-index:2;padding:0 8%;max-width:600px}
+  .slide-tag{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;font-weight:600}
+  .slide-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--white);font-weight:700;line-height:1.15;margin-bottom:14px}
+  .slide-desc{color:rgba(255,255,255,0.65);font-size:0.95rem;line-height:1.7}
+  .slider-controls{position:absolute;bottom:24px;left:8%;display:flex;gap:8px;z-index:5}
+  .dot{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,0.25);cursor:pointer;transition:all 0.3s}
+  .dot.active{width:28px;background:var(--gold)}
+  .slider-arrows{position:absolute;right:8%;bottom:16px;display:flex;gap:10px;z-index:5}
+  .arrow-btn{width:40px;height:40px;border:1.5px solid rgba(201,148,10,0.4);background:transparent;color:var(--gold-light);border-radius:4px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all 0.3s}
+  .arrow-btn:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+  .slide-bg-1{background:linear-gradient(135deg,#0D3B2E 0%,#073024 100%)}
+  .slide-bg-2{background:linear-gradient(135deg,#1A2E0D 0%,#0E2208 100%)}
+  .slide-bg-3{background:linear-gradient(135deg,#1A1A0D 0%,#2E280A 100%)}
+  .elevator-visual{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:160px;opacity:0.15}
+  .elevator-visual rect,.elevator-visual line,.elevator-visual circle{stroke:var(--gold)}
+
+  /* ABOUT */
+  .about{padding:100px 5%;background:var(--off-white)}
+  .section-label{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .section-label::before{content:'';width:30px;height:1px;background:var(--gold)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:20px}
+  .about-visual{position:relative}
+  .about-card{background:var(--teal);border-radius:12px;padding:48px 40px;color:var(--white);position:relative;overflow:hidden}
+  .about-card::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;border:1px solid rgba(201,148,10,0.2);border-radius:50%}
+  .about-card::after{content:'';position:absolute;bottom:-40px;left:-40px;width:120px;height:120px;border:1px solid rgba(201,148,10,0.15);border-radius:50%}
+  .about-card h3{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:16px;color:var(--gold-light)}
+  .about-card p{opacity:0.8;line-height:1.8;font-size:0.95rem}
+  .about-card-accent{background:var(--gold);border-radius:8px;padding:20px 24px;margin-top:24px;position:relative;z-index:1}
+  .about-card-accent p{color:var(--dark);font-weight:600;font-size:0.9rem;opacity:1}
+  .about-text h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;color:var(--dark);line-height:1.2;margin-bottom:24px}
+  .about-text h2 em{font-style:normal;color:var(--teal-mid)}
+  .about-text p{color:var(--text-muted);line-height:1.9;margin-bottom:20px;font-size:0.97rem}
+  .about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+  .about-feat{display:flex;align-items:flex-start;gap:12px;padding:16px;background:var(--white);border-radius:8px;border-left:3px solid var(--gold)}
+  .about-feat-icon{width:36px;height:36px;background:rgba(201,148,10,0.1);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem}
+  .about-feat-text strong{display:block;font-size:0.85rem;color:var(--dark);margin-bottom:3px}
+  .about-feat-text span{font-size:0.78rem;color:var(--text-muted)}
+
+  /* SERVICES */
+  .services{padding:100px 5%;background:var(--dark)}
+  .services .section-label{color:rgba(201,148,10,0.7)}
+  .services .section-label::before{background:rgba(201,148,10,0.5)}
+  .services h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--white);margin-bottom:16px}
+  .services-sub{color:rgba(255,255,255,0.5);max-width:500px;margin-bottom:60px;line-height:1.7;font-size:0.95rem}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;background:rgba(255,255,255,0.05)}
+  .service-card{background:var(--dark);padding:40px 32px;transition:all 0.4s;position:relative;overflow:hidden;cursor:pointer}
+  .service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform:scaleX(0);transition:transform 0.4s;transform-origin:left}
+  .service-card:hover{background:#111F1A}
+  .service-card:hover::before{transform:scaleX(1)}
+  .service-icon{width:56px;height:56px;background:rgba(201,148,10,0.1);border:1px solid rgba(201,148,10,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-size:1.5rem;transition:all 0.4s}
+  .service-card:hover .service-icon{background:rgba(201,148,10,0.2);border-color:var(--gold)}
+  .service-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white);margin-bottom:12px}
+  .service-card p{color:rgba(255,255,255,0.5);font-size:0.88rem;line-height:1.8}
+  .service-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+  .tag{font-size:0.7rem;background:rgba(201,148,10,0.08);color:var(--gold-light);padding:4px 10px;border-radius:3px;letter-spacing:0.5px;border:1px solid rgba(201,148,10,0.15)}
+
+  /* PRODUCTS */
+  .products{padding:100px 5%;background:var(--off-white)}
+  .products h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--dark);margin-bottom:16px}
+  .products-sub{color:var(--text-muted);max-width:500px;margin-bottom:60px;line-height:1.7}
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .product-card{background:var(--white);border-radius:12px;overflow:hidden;border:1px solid rgba(0,0,0,0.06);transition:all 0.4s;position:relative}
+  .product-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(10,92,74,0.12);border-color:rgba(201,148,10,0.3)}
+  .product-visual{height:180px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .product-visual::before{content:'';position:absolute;bottom:-30px;right:-30px;width:100px;height:100px;border:1px solid rgba(201,148,10,0.2);border-radius:50%}
+  .product-emoji{font-size:3rem;z-index:1}
+  .product-badge{position:absolute;top:14px;left:14px;background:var(--gold);color:var(--dark);font-size:0.65rem;font-weight:700;padding:4px 10px;border-radius:3px;letter-spacing:1px;text-transform:uppercase;z-index:2}
+  .product-body{padding:24px}
+  .product-body h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--dark);margin-bottom:10px}
+  .product-body p{font-size:0.88rem;color:var(--text-muted);line-height:1.7;margin-bottom:16px}
+  .product-specs{display:flex;flex-direction:column;gap:6px}
+  .spec-row{display:flex;justify-content:space-between;font-size:0.8rem;padding:6px 0;border-bottom:1px solid rgba(0,0,0,0.05)}
+  .spec-row:last-child{border:none}
+  .spec-key{color:var(--text-muted)}
+  .spec-val{color:var(--dark);font-weight:600}
+  .product-action{display:block;margin:16px 0 0;padding:10px;text-align:center;background:var(--teal-light);color:var(--teal);font-weight:600;font-size:0.85rem;border-radius:6px;text-decoration:none;transition:all 0.3s}
+  .product-action:hover{background:var(--teal);color:var(--white)}
+
+  /* WHY US */
+  .why{padding:100px 5%;background:linear-gradient(135deg,var(--teal) 0%,#063020 100%);position:relative;overflow:hidden}
+  .why::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border:1px solid rgba(201,148,10,0.1);border-radius:50%}
+  .why .section-label{color:rgba(201,148,10,0.7)}
+  .why .section-label::before{background:rgba(201,148,10,0.4)}
+  .why h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--white);margin-bottom:60px}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0}
+  .why-item{padding:36px 28px;border-right:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08);transition:background 0.3s}
+  .why-item:hover{background:rgba(255,255,255,0.05)}
+  .why-num{font-family:'Playfair Display',serif;font-size:3rem;color:rgba(201,148,10,0.2);font-weight:900;line-height:1;margin-bottom:16px}
+  .why-item h3{color:var(--gold-light);font-size:1.05rem;margin-bottom:10px;font-weight:600}
+  .why-item p{color:rgba(255,255,255,0.5);font-size:0.87rem;line-height:1.8}
+
+  /* PROCESS */
+  .process{padding:100px 5%;background:var(--white)}
+  .process h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--dark);margin-bottom:60px}
+  .process-steps{display:flex;flex-direction:column;gap:0}
+  .step{display:grid;grid-template-columns:80px 1fr;gap:0;border-bottom:1px solid rgba(0,0,0,0.06);padding:32px 0;align-items:start}
+  .step:last-child{border:none}
+  .step-num{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:rgba(10,92,74,0.1);line-height:1}
+  .step-body h3{font-size:1.1rem;color:var(--dark);margin-bottom:8px;font-weight:600}
+  .step-body p{font-size:0.9rem;color:var(--text-muted);line-height:1.7}
+  .step-icon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--gold);border-radius:4px;margin-bottom:12px;font-size:0.8rem}
+
+  /* TESTIMONIALS */
+  .testimonials{padding:100px 5%;background:var(--off-white)}
+  .testimonials h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--dark);margin-bottom:60px}
+  .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .testi-card{background:var(--white);border-radius:12px;padding:32px;border:1px solid rgba(0,0,0,0.06)}
+  .testi-stars{color:var(--gold);font-size:0.9rem;margin-bottom:16px;letter-spacing:2px}
+  .testi-card blockquote{font-size:0.95rem;color:var(--dark);line-height:1.8;font-style:italic;margin-bottom:20px}
+  .testi-author{display:flex;align-items:center;gap:12px}
+  .testi-avatar{width:40px;height:40px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;font-size:0.85rem;flex-shrink:0}
+  .testi-info strong{display:block;font-size:0.88rem;color:var(--dark)}
+  .testi-info span{font-size:0.78rem;color:var(--text-muted)}
+
+  /* CONTACT */
+  .contact{padding:100px 5%;background:var(--dark)}
+  .contact .section-label{color:rgba(201,148,10,0.7)}
+  .contact .section-label::before{background:rgba(201,148,10,0.5)}
+  .contact h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);color:var(--white);margin-bottom:16px}
+  .contact-sub{color:rgba(255,255,255,0.5);max-width:500px;margin-bottom:60px;line-height:1.7}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start}
+  .contact-info{display:flex;flex-direction:column;gap:28px}
+  .contact-item{display:flex;gap:16px;align-items:flex-start}
+  .contact-item-icon{width:44px;height:44px;background:rgba(201,148,10,0.1);border:1px solid rgba(201,148,10,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem}
+  .contact-item-text strong{display:block;color:var(--gold-light);font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+  .contact-item-text span{color:rgba(255,255,255,0.6);font-size:0.9rem;line-height:1.6}
+  .contact-form{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:36px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form-group{margin-bottom:20px}
+  .form-group label{display:block;font-size:0.8rem;color:rgba(255,255,255,0.5);margin-bottom:8px;letter-spacing:0.5px}
+  .form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:12px 16px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.3s}
+  .form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.25)}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(201,148,10,0.5)}
+  .form-group select{color:rgba(255,255,255,0.7);cursor:pointer}
+  .form-group select option{background:#1A2E26;color:var(--white)}
+  .form-group textarea{resize:vertical;min-height:120px}
+  .btn-submit{width:100%;background:var(--gold);color:var(--dark);border:none;padding:14px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.3s;letter-spacing:0.5px}
+  .btn-submit:hover{background:var(--gold-light);transform:translateY(-1px)}
+
+  /* MAP EMBED HINT */
+  .map-section{padding:0 5% 80px;background:var(--dark)}
+  .map-box{height:240px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .map-box iframe{width:100%;height:100%;border:none;filter:grayscale(30%) invert(92%) hue-rotate(145deg)}
+
+  /* FOOTER */
+  footer{background:#070F0C;padding:60px 5% 28px;border-top:1px solid rgba(201,148,10,0.1)}
+  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;margin-bottom:48px}
+  .footer-brand{}
+  .footer-logo-row{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .footer-logo-row img{width:38px}
+  .footer-brand-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold-light)}
+  .footer-desc{font-size:0.85rem;color:rgba(255,255,255,0.35);line-height:1.8;margin-bottom:20px}
+  .footer-social{display:flex;gap:10px}
+  .soc-btn{width:36px;height:36px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.85rem;cursor:pointer;transition:all 0.3s;text-decoration:none;color:rgba(255,255,255,0.5)}
+  .soc-btn:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+  .footer-col h4{font-size:0.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:2px;margin-bottom:20px;font-weight:600}
+  .footer-col ul{list-style:none}
+  .footer-col ul li{margin-bottom:10px}
+  .footer-col ul li a{color:rgba(255,255,255,0.45);text-decoration:none;font-size:0.87rem;transition:color 0.3s}
+  .footer-col ul li a:hover{color:var(--gold-light)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+  .footer-bottom p{font-size:0.8rem;color:rgba(255,255,255,0.25)}
+  .footer-cert{display:flex;gap:16px}
+  .cert{font-size:0.7rem;color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.04);padding:4px 10px;border-radius:3px;border:1px solid rgba(255,255,255,0.07)}
+
+  /* FLOATING CTA */
+  .float-cta{position:fixed;bottom:28px;right:28px;z-index:900;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+  .float-btn{background:var(--gold);color:var(--dark);border:none;padding:12px 20px;border-radius:50px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.85rem;display:flex;align-items:center;gap:8px;box-shadow:0 8px 32px rgba(201,148,10,0.4);transition:all 0.3s;text-decoration:none}
+  .float-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,148,10,0.5)}
+  .float-wa{background:#25D366;box-shadow:0 8px 32px rgba(37,211,102,0.35)}
+  .float-wa:hover{box-shadow:0 12px 40px rgba(37,211,102,0.5)}
+
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .nav-links,.nav-cta{display:none}
+    .hamburger{display:flex}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .contact-grid{grid-template-columns:1fr}
+    .footer-top{grid-template-columns:1fr 1fr}
+    .hero-stats{gap:28px}
+    .process-steps{gap:0}
+    .form-row{grid-template-columns:1fr}
+  }
+  @media(max-width:600px){
+    .hero-stats{flex-wrap:wrap;gap:24px}
+    .footer-top{grid-template-columns:1fr}
+    .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+    .slider{height:320px}
+    .float-cta{bottom:16px;right:16px}
+    .why-grid{grid-template-columns:1fr 1fr}
+    .why-item{padding:24px 18px}
+  }
+
+  /* ANIMATIONS */
+  .fade-up{opacity:0;transform:translateY(30px);transition:all 0.7s ease}
+  .fade-up.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+      <rect width="42" height="42" rx="6" fill="rgba(201,148,10,0.15)"/>
+      <polygon points="21,8 34,30 8,30" fill="white" opacity="0.9"/>
+      <polygon points="21,18 27,30 15,30" fill="#0A5C4A"/>
+      <ellipse cx="21" cy="24" rx="10" ry="3" stroke="#C9940A" stroke-width="1.5" fill="none"/>
+      <line x1="21" y1="30" x2="21" y2="36" stroke="white" stroke-width="1.5"/>
+    </svg>
+    <div class="nav-brand">Taj Technology Ltd<span>Lift & Escalator Specialists</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#products" onclick="toggleMenu()">Products</a>
+  <a href="#why" onclick="toggleMenu()">Why Us</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-geometric"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🏗 Bangladesh's Trusted Vertical Transport Expert</div>
+    <h1>Elevating Lives,<br><span class="gold">One Floor</span><br><span class="outline">at a Time</span></h1>
+    <p class="hero-sub">Premium lift, escalator & dumbwaiter solutions — engineered for safety, built for longevity, delivered with precision across Bangladesh.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Explore Products →</a>
+      <a href="#contact" class="btn-outline">Request a Survey</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Installations</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Support</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Safety Record</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll<div class="scroll-line"></div></div>
+</section>
+
+<!-- BANNER SLIDER -->
+<section class="banner-section">
+  <div class="slider" id="mainSlider">
+    <div class="slide active">
+      <div class="slide-bg slide-bg-1">
+        <svg style="position:absolute;right:8%;top:50%;transform:translateY(-50%);opacity:0.12;width:220px" viewBox="0 0 100 200" fill="none" stroke="#C9940A" stroke-width="1">
+          <rect x="20" y="10" width="60" height="180" rx="4"/>
+          <rect x="28" y="60" width="44" height="80" rx="2"/>
+          <circle cx="50" cy="160" r="6"/>
+          <line x1="10" y1="30" x2="10" y2="170"/>
+          <line x1="90" y1="30" x2="90" y2="170"/>
+          <rect x="5" y="20" width="10" height="20" rx="2"/>
+        </svg>
+      </div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Premium Elevators</div>
+        <h2 class="slide-title">Passenger Lifts Built for Modern Bangladesh</h2>
+        <p class="slide-desc">From compact residential elevators to high-capacity commercial lifts — we engineer vertical mobility that lasts decades.</p>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg slide-bg-2"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Escalators & Moving Walks</div>
+        <h2 class="slide-title">Smooth, Silent Escalators for Busy Spaces</h2>
+        <p class="slide-desc">Shopping malls, hospitals, airports — our escalators handle thousands of passengers daily with zero compromise on safety.</p>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg slide-bg-3"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-tag">Annual Maintenance Contracts</div>
+        <h2 class="slide-title">24/7 Emergency Response. Always Ready.</h2>
+        <p class="slide-desc">Our AMC ensures your equipment stays in peak condition year-round. Predictive maintenance, rapid response, zero downtime.</p>
+      </div>
+    </div>
+    <div class="slider-controls" id="sliderDots"></div>
+    <div class="slider-arrows">
+      <button class="arrow-btn" onclick="changeSlide(-1)">←</button>
+      <button class="arrow-btn" onclick="changeSlide(1)">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">About Us</div>
+  <div class="about-grid">
+    <div class="about-visual fade-up">
+      <div class="about-card">
+        <h3>Taj Technology Ltd</h3>
+        <p>Founded with a mission to bring world-class vertical transport solutions to Bangladesh, we combine cutting-edge engineering with local expertise to deliver elevators and escalators that stand the test of time.</p>
+        <div class="about-card-accent">
+          <p>📍 Lily Pond Center, 3 R.K Mission Road, Motijheel C/A, Dhaka-1000</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-text fade-up">
+      <div class="section-label">Our Story</div>
+      <h2>Engineering <em>Trust</em>, Installing Confidence</h2>
+      <p>Taj Technology Ltd is a leading elevator and escalator company in Bangladesh, dedicated to providing premium vertical transportation solutions. Under the leadership of Engr. Khairul Islam, our team brings decades of combined engineering expertise.</p>
+      <p>We partner with globally recognized manufacturers to bring you the safest, most energy-efficient, and aesthetically refined lift systems available — tailored to Bangladesh's unique architectural landscape.</p>
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="about-feat-icon">🛡</div>
+          <div class="about-feat-text"><strong>Safety First</strong><span>EN81 & BDS certified</span></div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">⚡</div>
+          <div class="about-feat-text"><strong>Energy Efficient</strong><span>VVVF Drive Technology</span></div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🔧</div>
+          <div class="about-feat-text"><strong>Expert Team</strong><span>Certified engineers</span></div>
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">🕐</div>
+          <div class="about-feat-text"><strong>Fast Delivery</strong><span>On-time every time</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">What We Do</div>
+  <h2>Our Services</h2>
+  <p class="services-sub">From concept to commissioning, we handle every phase of your vertical transport project with unmatched expertise.</p>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-icon">🏗</div>
+      <h3>New Installation</h3>
+      <p>Complete lift and escalator installation for residential, commercial, and industrial projects — from survey and design to final handover.</p>
+      <div class="service-tags"><span class="tag">Residential</span><span class="tag">Commercial</span><span class="tag">Industrial</span></div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🔧</div>
+      <h3>Annual Maintenance (AMC)</h3>
+      <p>Comprehensive maintenance contracts with scheduled visits, predictive servicing, and emergency callout — keeping your systems running perfectly.</p>
+      <div class="service-tags"><span class="tag">24/7 Response</span><span class="tag">Preventive</span><span class="tag">AMC</span></div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">♻️</div>
+      <h3>Modernization</h3>
+      <p>Breathe new life into aging elevators with modern controls, energy-efficient drives, redesigned cabins, and upgraded safety systems.</p>
+      <div class="service-tags"><span class="tag">Retrofit</span><span class="tag">VVVF</span><span class="tag">Smart Control</span></div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🚨</div>
+      <h3>Emergency Repair</h3>
+      <p>Rapid-response breakdown service available round the clock. Our trained technicians minimize downtime and restore normal operation swiftly.</p>
+      <div class="service-tags"><span class="tag">24/7</span><span class="tag">Rapid Response</span><span class="tag">All Brands</span></div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🔍</div>
+      <h3>Inspection & Consulting</h3>
+      <p>Independent technical inspection, safety audits, and expert consulting for architects, developers, and building managers.</p>
+      <div class="service-tags"><span class="tag">Safety Audit</span><span class="tag">Compliance</span><span class="tag">Consulting</span></div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🧩</div>
+      <h3>Spare Parts Supply</h3>
+      <p>Genuine spare parts for all major elevator brands — fast sourcing, competitive pricing, and technical support included.</p>
+      <div class="service-tags"><span class="tag">All Brands</span><span class="tag">Genuine Parts</span><span class="tag">Fast Delivery</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-label">Products</div>
+  <h2>Our Product Range</h2>
+  <p class="products-sub">Best-in-class vertical transport equipment, matched to every building type, budget, and capacity requirement.</p>
+  <div class="products-grid">
+    <div class="product-card fade-up">
+      <div class="product-visual">
+        <div class="product-badge">Best Seller</div>
+        <span class="product-emoji">🛗</span>
+      </div>
+      <div class="product-body">
+        <h3>Passenger Elevator</h3>
+        <p>Smooth, quiet, and energy-efficient elevators for residential apartments and commercial towers.</p>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-key">Capacity</span><span class="spec-val">450–2000 kg</span></div>
+          <div class="spec-row"><span class="spec-key">Speed</span><span class="spec-val">Up to 2.5 m/s</span></div>
+          <div class="spec-row"><span class="spec-key">Drive</span><span class="spec-val">VVVF Gearless</span></div>
+          <div class="spec-row"><span class="spec-key">Floors</span><span class="spec-val">Up to 40 stops</span></div>
+        </div>
+        <a href="#contact" class="product-action">Request Quotation →</a>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-visual" style="background:linear-gradient(135deg,#1A3A0A,#0D2708)">
+        <div class="product-badge">Popular</div>
+        <span class="product-emoji">🏪</span>
+      </div>
+      <div class="product-body">
+        <h3>Escalator</h3>
+        <p>Heavy-duty escalators for shopping malls, metro stations, hospitals, and airports.</p>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-key">Width</span><span class="spec-val">600–1000 mm</span></div>
+          <div class="spec-row"><span class="spec-key">Angle</span><span class="spec-val">27.3° / 30° / 35°</span></div>
+          <div class="spec-row"><span class="spec-key">Speed</span><span class="spec-val">0.5 m/s standard</span></div>
+          <div class="spec-row"><span class="spec-key">Rise</span><span class="spec-val">Up to 10 m</span></div>
+        </div>
+        <a href="#contact" class="product-action">Request Quotation →</a>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-visual" style="background:linear-gradient(135deg,#2E1A0A,#1A0D05)">
+        <span class="product-emoji">🍽️</span>
+      </div>
+      <div class="product-body">
+        <h3>Dumbwaiter / Service Lift</h3>
+        <p>Compact service lifts for restaurants, hospitals, and hotels — optimized for freight and food transport.</p>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-key">Capacity</span><span class="spec-val">50–300 kg</span></div>
+          <div class="spec-row"><span class="spec-key">Speed</span><span class="spec-val">0.2–0.5 m/s</span></div>
+          <div class="spec-row"><span class="spec-key">Use</span><span class="spec-val">Food / Freight</span></div>
+          <div class="spec-row"><span class="spec-key">Floors</span><span class="spec-val">Up to 20 stops</span></div>
+        </div>
+        <a href="#contact" class="product-action">Request Quotation →</a>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-visual" style="background:linear-gradient(135deg,#0A1A3A,#050D26)">
+        <span class="product-emoji">♿</span>
+      </div>
+      <div class="product-body">
+        <h3>Goods / Freight Elevator</h3>
+        <p>Heavy-load freight elevators designed for warehouses, factories, and multi-storey commercial use.</p>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-key">Capacity</span><span class="spec-val">1000–5000 kg</span></div>
+          <div class="spec-row"><span class="spec-key">Speed</span><span class="spec-val">Up to 1.0 m/s</span></div>
+          <div class="spec-row"><span class="spec-key">Drive</span><span class="spec-val">Geared / Hydraulic</span></div>
+          <div class="spec-row"><span class="spec-key">Opening</span><span class="spec-val">Auto / Semi-Auto</span></div>
+        </div>
+        <a href="#contact" class="product-action">Request Quotation →</a>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-visual" style="background:linear-gradient(135deg,#1A0A3A,#0D0520)">
+        <span class="product-emoji">🏥</span>
+      </div>
+      <div class="product-body">
+        <h3>Hospital / Stretcher Lift</h3>
+        <p>Extra-wide, smooth hospital elevators designed to accommodate stretchers, medical equipment, and wheelchairs.</p>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-key">Capacity</span><span class="spec-val">1000–1600 kg</span></div>
+          <div class="spec-row"><span class="spec-key">Cabin Width</span><span class="spec-val">1100–1400 mm+</span></div>
+          <div class="spec-row"><span class="spec-key">Speed</span><span class="spec-val">1.0 m/s</span></div>
+          <div class="spec-row"><span class="spec-key">Feature</span><span class="spec-val">Stretcher-ready</span></div>
+        </div>
+        <a href="#contact" class="product-action">Request Quotation →</a>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-visual" style="background:linear-gradient(135deg,#3A1A0A,#261005)">
+        <span class="product-emoji">🚶</span>
+      </div>
+      <div class="product-body">
+        <h3>Moving Walkway</h3>
+        <p>Horizontal escalators for large airports, shopping centers, and transit hubs — moving people effortlessly.</p>
+        <div class="product-specs">
+          <div class="spec-row"><span class="spec-key">Width</span><span class="spec-val">800–1000 mm</span></div>
+          <div class="spec-row"><span class="spec-key">Incline</span><span class="spec-val">0° – 12°</span></div>
+          <div class="spec-row"><span class="spec-key">Speed</span><span class="spec-val">0.5 m/s</span></div>
+          <div class="spec-row"><span class="spec-key">Length</span><span class="spec-val">Custom</span></div>
+        </div>
+        <a href="#contact" class="product-action">Request Quotation →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="section-label">Why Taj Technology</div>
+  <h2>The Taj Advantage</h2>
+  <div class="why-grid">
+    <div class="why-item fade-up">
+      <div class="why-num">01</div>
+      <h3>Certified Engineers</h3>
+      <p>Every project is led by qualified mechanical and electrical engineers with hands-on vertical transport expertise.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">02</div>
+      <h3>Global Brands, Local Care</h3>
+      <p>We partner with internationally certified manufacturers and back every installation with locally available support.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">03</div>
+      <h3>End-to-End Service</h3>
+      <p>Survey, design, supply, installation, commissioning, and lifetime maintenance — one partner for everything.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">04</div>
+      <h3>Safety Compliance</h3>
+      <p>All installations follow international EN81 safety standards and Bangladesh National Building Code requirements.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">05</div>
+      <h3>Energy Efficiency</h3>
+      <p>Our VVVF drive systems reduce energy consumption by up to 40% compared to conventional drives.</p>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">06</div>
+      <h3>Transparent Pricing</h3>
+      <p>No hidden costs. Clear quotations, milestone-based payments, and full documentation for every project.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-label">How It Works</div>
+  <h2>Our Simple Process</h2>
+  <div class="process-steps">
+    <div class="step fade-up">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <div class="step-icon">📞</div>
+        <h3>Initial Consultation</h3>
+        <p>Reach out to us by phone, email, or through this website. We'll discuss your project scope, building type, and requirements.</p>
+      </div>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <div class="step-icon">📐</div>
+        <h3>Site Survey & Design</h3>
+        <p>Our certified engineer visits your site, takes measurements, reviews shaft specifications, and recommends the optimal solution.</p>
+      </div>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <div class="step-icon">📋</div>
+        <h3>Quotation & Agreement</h3>
+        <p>You receive a detailed, transparent quotation. Once agreed, we finalize the contract with clear timelines and payment terms.</p>
+      </div>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <div class="step-icon">🏗</div>
+        <h3>Installation & Testing</h3>
+        <p>Our team carries out professional installation, followed by rigorous load testing and safety checks before handover.</p>
+      </div>
+    </div>
+    <div class="step fade-up">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <div class="step-icon">🔧</div>
+        <h3>Handover & Maintenance</h3>
+        <p>Full documentation, operator training, and your AMC begins — ensuring trouble-free operation for years to come.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">Client Voices</div>
+  <h2>What Our Clients Say</h2>
+  <div class="testi-grid">
+    <div class="testi-card fade-up">
+      <div class="testi-stars">★★★★★</div>
+      <blockquote>"Taj Technology installed two passenger lifts in our commercial building. The process was seamless, the team was professional, and the lifts have been running perfectly for two years."</blockquote>
+      <div class="testi-author">
+        <div class="testi-avatar">MR</div>
+        <div class="testi-info"><strong>Mohammed Rahman</strong><span>Property Developer, Dhaka</span></div>
+      </div>
+    </div>
+    <div class="testi-card fade-up">
+      <div class="testi-stars">★★★★★</div>
+      <blockquote>"Their AMC team responds within hours. We had a minor issue at 11 PM and a technician was on-site by midnight. Exceptional service commitment."</blockquote>
+      <div class="testi-author">
+        <div class="testi-avatar">FI</div>
+        <div class="testi-info"><strong>Farida Islam</strong><span>Facility Manager, Dhaka Medical Centre</span></div>
+      </div>
+    </div>
+    <div class="testi-card fade-up">
+      <div class="testi-stars">★★★★★</div>
+      <blockquote>"We chose Taj Technology for our shopping mall escalators. The quality, safety standards, and after-installation support have exceeded our expectations completely."</blockquote>
+      <div class="testi-author">
+        <div class="testi-avatar">SK</div>
+        <div class="testi-info"><strong>Shahriar Khan</strong><span>Mall Director, Chittagong</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2>Let's Start Your Project</h2>
+  <p class="contact-sub">Ready to elevate your building? Our team is standing by to help you find the perfect vertical transport solution.</p>
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-text">
+          <strong>Office Address</strong>
+          <span>Lily Pond Center, 3 R.K Mission Road,<br>Suite D-21, Motijheel C/A, Dhaka-1000</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div class="contact-item-text">
+          <strong>Phone Numbers</strong>
+          <span>+880 1310-340173<br>+880 1918-218639<br>+880 1332-547591-99</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div class="contact-item-text">
+          <strong>Email</strong>
+          <span>md@tajtechnologyltd.com</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🌐</div>
+        <div class="contact-item-text">
+          <strong>Website</strong>
+          <span>www.tajtechnologyltd.com</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">👤</div>
+        <div class="contact-item-text">
+          <strong>Managing Director</strong>
+          <span>Engr. Khairul Islam</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form fade-up">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+880 ...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service</option>
+          <option>Passenger Elevator Installation</option>
+          <option>Escalator Installation</option>
+          <option>Goods / Freight Elevator</option>
+          <option>Dumbwaiter / Service Lift</option>
+          <option>Hospital Elevator</option>
+          <option>Moving Walkway</option>
+          <option>Annual Maintenance (AMC)</option>
+          <option>Modernization / Upgrade</option>
+          <option>Emergency Repair</option>
+          <option>Consultation / Survey</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Building Type & Message</label>
+        <textarea placeholder="Tell us about your building, number of floors, and any specific requirements..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="handleSubmit()">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <div class="map-box">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3652.2!2d90.4125!3d23.7270!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMotijheel C/A, Dhaka!5e0!3m2!1sen!2sbd!4v1" loading="lazy"></iframe>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <svg width="38" height="38" viewBox="0 0 42 42" fill="none">
+          <polygon points="21,6 36,32 6,32" fill="white" opacity="0.85"/>
+          <polygon points="21,16 29,32 13,32" fill="#0A5C4A"/>
+          <ellipse cx="21" cy="26" rx="10" ry="3" stroke="#C9940A" stroke-width="1.5" fill="none"/>
+        </svg>
+        <div class="footer-brand-name">Taj Technology Ltd</div>
+      </div>
+      <p class="footer-desc">Bangladesh's trusted partner in premium elevator, escalator, and vertical transport solutions. Elevating lives, one floor at a time.</p>
+      <div class="footer-social">
+        <a href="#" class="soc-btn">f</a>
+        <a href="#" class="soc-btn">in</a>
+        <a href="#" class="soc-btn">yt</a>
+        <a href="#" class="soc-btn">wa</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">New Installation</a></li>
+        <li><a href="#services">Annual Maintenance</a></li>
+        <li><a href="#services">Modernization</a></li>
+        <li><a href="#services">Emergency Repair</a></li>
+        <li><a href="#services">Spare Parts</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#products">Passenger Elevator</a></li>
+        <li><a href="#products">Escalator</a></li>
+        <li><a href="#products">Dumbwaiter</a></li>
+        <li><a href="#products">Goods Elevator</a></li>
+        <li><a href="#products">Hospital Lift</a></li>
+        <li><a href="#products">Moving Walkway</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+8801310340173">+880 1310-340173</a></li>
+        <li><a href="tel:+8801918218639">+880 1918-218639</a></li>
+        <li><a href="mailto:md@tajtechnologyltd.com">md@tajtechnologyltd.com</a></li>
+        <li><a href="http://www.tajtechnologyltd.com">www.tajtechnologyltd.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Taj Technology Ltd. All rights reserved.</p>
+    <div class="footer-cert">
+      <span class="cert">ISO Certified</span>
+      <span class="cert">EN81 Compliant</span>
+      <span class="cert">BNBC Standard</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BTNS -->
+<div class="float-cta">
+  <a href="https://wa.me/8801310340173" class="float-btn float-wa">💬 WhatsApp</a>
+  <a href="#contact" class="float-btn">Get a Quote</a>
+</div>
+
+<script>
+// SLIDER
+let currentSlide=0;
+const slides=document.querySelectorAll('.slide');
+const dotsContainer=document.getElementById('sliderDots');
+slides.forEach((_,i)=>{
+  const dot=document.createElement('div');
+  dot.className='dot'+(i===0?' active':'');
+  dot.onclick=()=>goToSlide(i);
+  dotsContainer.appendChild(dot);
+});
+function goToSlide(n){
+  slides[currentSlide].classList.remove('active');
+  document.querySelectorAll('.dot')[currentSlide].classList.remove('active');
+  currentSlide=(n+slides.length)%slides.length;
+  slides[currentSlide].classList.add('active');
+  document.querySelectorAll('.dot')[currentSlide].classList.add('active');
+}
+function changeSlide(dir){goToSlide(currentSlide+dir)}
+setInterval(()=>changeSlide(1),5000);
+
+// NAV MOBILE
+function toggleMenu(){
+  const m=document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+// SCROLL ANIMATIONS
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  const nav=document.querySelector('nav');
+  nav.style.background=window.scrollY>80?'rgba(13,31,26,0.98)':'rgba(13,31,26,0.95)';
+});
+
+// FORM SUBMIT
+function handleSubmit(){
+  const btn=document.querySelector('.btn-submit');
+  btn.textContent='✅ Sent! We will contact you soon.';
+  btn.style.background='#1D9E75';
+  setTimeout(()=>{btn.textContent='Send Enquiry →';btn.style.background='';},4000);
+}
+</script>
+</body>
+</html>
